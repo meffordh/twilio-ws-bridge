@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: twilio-ws-bridge
+    env: node
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: REPLIT_APP_URL
+        value: https://callcampai.replit.app
