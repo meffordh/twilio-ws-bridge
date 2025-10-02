@@ -31,7 +31,15 @@ wss.on('connection', (twilioWs, req) => {
   const replitWsUrl = REPLIT_APP_URL.replace('https://', 'wss://').replace('http://', 'ws://') + '/twilio-ws';
   console.log(`Connecting to Replit app at: ${replitWsUrl}`);
   
-  const replitWs = new WebSocket(replitWsUrl);
+  const replitWs = new WebSocket(replitWsUrl, {
+    headers: {
+      'Origin': REPLIT_APP_URL,
+      'User-Agent': 'Twilio-Media-Stream-Bridge/1.0',
+      'Sec-WebSocket-Version': '13',
+      'Connection': 'Upgrade',
+      'Upgrade': 'websocket'
+    }
+  });
   
   replitWs.on('open', () => {
     console.log('Connected to Replit app');
